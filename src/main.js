@@ -14,14 +14,15 @@ const DEFAULT_SAMPLE_PUBLICATIONS = [
 ];
 
 async function safeCharge(eventName, count = 1) {
-  if (!count || count <= 0) return;
+  if (!count || count <= 0) return { eventChargeLimitReached: false };
   try {
     if (typeof Actor.charge === "function") {
-      await Actor.charge({ eventName, count });
+      return (await Actor.charge({ eventName, count })) || { eventChargeLimitReached: false };
     }
   } catch (err) {
     log.debug(`PPE charge skipped locally (${eventName} x${count}): ${err.message}`);
   }
+  return { eventChargeLimitReached: false };
 }
 
 export async function runActor() {
@@ -74,9 +75,10 @@ export async function runActor() {
 
     const seenIds = new Set();
     let cursor = 0;
+    let budgetExhausted = false;
 
     const workers = Array.from({ length: Math.min(concurrency, targetsRaw.length) }, async () => {
-      while (cursor < targetsRaw.length && summary.postsReturned < maxTotalPosts) {
+      while (cursor < targetsRaw.length && summary.postsReturned < maxTotalPosts && !budgetExhausted) {
         const raw = targetsRaw[cursor++];
         try {
           const target = parseSubstackTarget(raw);
@@ -107,15 +109,19 @@ export async function runActor() {
             batch.push(post);
           }
 
-          if (batch.length > 0) {
+          if (batch.length > 0 && !budgetExhausted) {
             summary.postsReturned += batch.length;
             for (const p of batch) {
               if (p.isPaywalled) summary.paywalledPostsCount++;
               else summary.freePostsCount++;
             }
             await Actor.pushData(batch);
-            await safeCharge("post-extracted", batch.length);
+            const chargeRes = await safeCharge("post-extracted", batch.length);
             summary.billableEventsCharged += batch.length;
+            if (chargeRes?.eventChargeLimitReached) {
+              budgetExhausted = true;
+              log.info("Max total charge budget reached; stopping Substack extraction cleanly.");
+            }
           }
         } catch (err) {
           summary.targetsFailed++;
@@ -129,6 +135,10 @@ export async function runActor() {
     summary.finishedAt = new Date().toISOString();
     await Actor.setValue("SUMMARY", summary);
     log.info("Substack extraction complete", summary);
+    const statusText = `Extracted ${summary.postsReturned} Substack posts from ${summary.targetsMatched}/${summary.targetsRequested} target(s)`;
+    if (typeof Actor.setStatusMessage === "function") {
+      await Actor.setStatusMessage(statusText);
+    }
     await Actor.exit();
   } catch (err) {
     log.exception(err, "Substack Scraper Actor failed");
