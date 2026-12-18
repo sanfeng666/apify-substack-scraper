@@ -1,0 +1,38 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Substack Posts",
+      "transformation": {
+        "fields": [
+          "publicationDomain",
+          "title",
+          "authorName",
+          "audience",
+          "publishedAt",
+          "reactions",
+          "commentCount",
+          "restacks",
+          "wordCount",
+          "canonicalUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "publicationDomain": { "label": "Publication", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "authorName": { "label": "Author", "format": "text" },
+          "audience": { "label": "Audience", "format": "text" },
+          "publishedAt": { "label": "Published", "format": "date" },
+          "reactions": { "label": "Likes", "format": "number" },
+          "commentCount": { "label": "Comments", "format": "number" },
+          "restacks": { "label": "Restacks", "format": "number" },
+          "wordCount": { "label": "Words", "format": "number" },
+          "canonicalUrl": { "label": "URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

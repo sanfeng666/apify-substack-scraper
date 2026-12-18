@@ -1,0 +1,13 @@
+{
+  "actorSpecification": 1,
+  "name": "substack-newsletter-markdown-scraper",
+  "title": "Substack Newsletter Archive & Full-Text Markdown API ($1/1k)",
+  "description": "Fast pure-HTTP Substack newsletter archive, post metadata, engagement metrics, and clean LLM/RAG-ready full-text Markdown extractor. Supports substack.com handles, custom domains (e.g. lennysnewsletter.com, oneusefulthing.org), and direct /p/ post URLs. Flat $1.00/1k posts, zero startup fee, empty searches free ($0). MCP & AI pipeline ready.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

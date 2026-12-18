@@ -1,0 +1,9 @@
+{
+  "pricingPerEvent": {
+    "post-extracted": {
+      "eventTitle": "Post extracted",
+      "eventDescription": "Charged per matched Substack post returned with metadata and clean LLM-ready Markdown ($1.00 / 1,000 posts). Zero startup fee; empty or unreachable targets cost $0.",
+      "eventPriceUsd": 0.001
+    }
+  }
+}

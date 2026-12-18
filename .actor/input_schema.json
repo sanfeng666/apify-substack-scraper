@@ -1,0 +1,97 @@
+{
+  "title": "Substack Newsletter Archive & Markdown API Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "publications": {
+      "title": "Substack publications, custom domains, or post URLs",
+      "type": "array",
+      "description": "Pass custom domains (`https://www.lennysnewsletter.com`), `*.substack.com` URLs, bare handles (`importai`), or direct post URLs (`/p/slug`).",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [
+        "https://www.lennysnewsletter.com",
+        "https://www.oneusefulthing.org"
+      ]
+    },
+    "startUrls": {
+      "title": "Start URLs (Apify request list format, optional)",
+      "type": "array",
+      "description": "Optional standard `[{ \"url\": \"https://...\" }]` list merged with `publications`.",
+      "editor": "requestListSources",
+      "default": []
+    },
+    "sort": {
+      "title": "Archive sort order",
+      "type": "string",
+      "description": "Fetch newest posts first (`new`) or most popular posts (`top`).",
+      "editor": "select",
+      "enum": ["new", "top"],
+      "default": "new"
+    },
+    "keyword": {
+      "title": "Keyword filter (optional)",
+      "type": "string",
+      "description": "Case-insensitive substring matched against post title, subtitle, and excerpt.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "freeOnly": {
+      "title": "Public / free posts only",
+      "type": "boolean",
+      "description": "Skip paywalled subscriber-only posts.",
+      "default": false
+    },
+    "publishedAfter": {
+      "title": "Published after date (ISO, optional)",
+      "type": "string",
+      "description": "Only return posts published on or after this date (e.g. `2026-01-01`).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "includeBodyMarkdown": {
+      "title": "Fetch full post body as clean LLM-ready Markdown",
+      "type": "boolean",
+      "description": "Hydrates each post via Substack JSON API and converts HTML into clean Markdown optimized for RAG, LLMs, and research.",
+      "default": true
+    },
+    "includeBodyHtml": {
+      "title": "Also include raw bodyHtml",
+      "type": "boolean",
+      "description": "Include raw Substack HTML alongside Markdown.",
+      "default": false
+    },
+    "maxMarkdownChars": {
+      "title": "Max Markdown characters per post",
+      "type": "integer",
+      "description": "Caps `bodyMarkdown` length per post.",
+      "default": 25000,
+      "minimum": 500,
+      "maximum": 100000
+    },
+    "maxPostsPerPublication": {
+      "title": "Max posts per publication",
+      "type": "integer",
+      "description": "Maximum number of posts extracted per newsletter.",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 500
+    },
+    "maxTotalPosts": {
+      "title": "Max total posts (budget cap)",
+      "type": "integer",
+      "description": "Hard cap on total returned posts across all publications.",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "concurrency": {
+      "title": "Parallel publication concurrency",
+      "type": "integer",
+      "description": "Number of publications fetched concurrently.",
+      "default": 3,
+      "minimum": 1,
+      "maximum": 8
+    }
+  }
+}

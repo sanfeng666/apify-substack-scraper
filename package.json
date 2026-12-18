@@ -1,0 +1,15 @@
+{
+  "name": "substack-newsletter-markdown-scraper",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Fast pure-HTTP Substack Newsletter Archive, Full-Text Markdown (RAG/AI Ready) & Engagement Scraper supporting custom domains and substack.com.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node tests/run-tests.mjs",
+    "smoke": "node tests/live-smoke.mjs"
+  },
+  "dependencies": {
+    "apify": "^4.0.0"
+  }
+}
