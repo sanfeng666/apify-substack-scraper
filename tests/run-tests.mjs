@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { assertSafeHttpUrl, normalizeSubstackPost, parseSubstackTarget } from "../src/adapters/substack.js";
+import { coerceTargetList } from "../src/main.js";
 import { htmlToMarkdown, markdownToPlainText } from "../src/utils/markdown.js";
 
 let passed = 0;
@@ -66,6 +67,7 @@ await test("Substack post normalizer extracts reactions, authors, reading time &
   assert.equal(rec.isPaywalled, false);
   assert.equal(rec.authorName, "Jane Doe");
   assert.ok(rec.bodyMarkdown.includes("# Hello"));
+  assert.deepEqual(coerceTargetList("lennysnewsletter.com, importai"), ["lennysnewsletter.com", "importai"]);
 });
 
 console.log(`\nAll ${passed} tests passed!`);

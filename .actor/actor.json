@@ -5,6 +5,8 @@
   "description": "Fast pure-HTTP Substack newsletter archive, engagement metrics & LLM/RAG-ready full-text Markdown API. Works on substack.com, custom domains (lennysnewsletter.com, oneusefulthing.org) & /p/ post URLs. Flat $1.00/1k posts, zero startup fee, empty runs free ($0). MCP ready.",
   "version": "1.0",
   "buildTag": "latest",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 1024,
   "input": "./input_schema.json",
   "output": "./output_schema.json",
   "storages": {

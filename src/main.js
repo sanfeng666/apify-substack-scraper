@@ -25,6 +25,17 @@ async function safeCharge(eventName, count = 1) {
   return { eventChargeLimitReached: false };
 }
 
+export function coerceTargetList(val) {
+  if (Array.isArray(val)) return val;
+  if (typeof val === "string" && val.trim()) {
+    return val
+      .split(/[\n,;]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+  }
+  return [];
+}
+
 export async function runActor() {
   await Actor.init();
   try {
@@ -36,9 +47,11 @@ export async function runActor() {
     }
 
     const rawList = [
-      ...(Array.isArray(input.publications) ? input.publications : []),
-      ...(Array.isArray(input.postUrls) ? input.postUrls : []),
-      ...(Array.isArray(input.startUrls) ? input.startUrls : []),
+      ...coerceTargetList(input.publications),
+      ...coerceTargetList(input.postUrls),
+      ...coerceTargetList(input.startUrls),
+      ...coerceTargetList(input.publication),
+      ...coerceTargetList(input.url),
     ];
     const targetsRaw = rawList.length > 0 ? rawList : DEFAULT_SAMPLE_PUBLICATIONS;
 

@@ -8,6 +8,8 @@
       "type": "array",
       "description": "Pass custom domains (`https://www.lennysnewsletter.com`), `*.substack.com` URLs, bare handles (`importai`), or direct post URLs (`/p/slug`).",
       "editor": "stringList",
+      "sectionCaption": "Target Newsletters & Posts",
+      "sectionDescription": "Provide custom Substack domains, substack.com subdomains, bare handles, or direct /p/ article links.",
       "default": [],
       "prefill": [
         "https://www.lennysnewsletter.com",
@@ -26,6 +28,8 @@
       "type": "string",
       "description": "Fetch newest posts first (`new`) or most popular posts (`top`).",
       "editor": "select",
+      "sectionCaption": "Filtering & Output Format",
+      "sectionDescription": "Sort by newest or top posts, filter free-only/keyword/date, and configure Markdown/HTML body extraction.",
       "enum": ["new", "top"],
       "default": "new"
     },

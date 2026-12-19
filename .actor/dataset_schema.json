@@ -1,6 +1,32 @@
 {
   "actorSpecification": 1,
-  "fields": {},
+  "fields": {
+    "type": "object",
+    "properties": {
+      "postId": { "type": "string", "description": "Unique post identifier (substack:domain:id)." },
+      "publicationDomain": { "type": "string", "description": "Publication domain (custom domain or *.substack.com)." },
+      "publicationId": { "type": ["integer", "null"], "description": "Substack numeric publication ID." },
+      "slug": { "type": ["string", "null"], "description": "URL post slug." },
+      "title": { "type": "string", "description": "Post title." },
+      "subtitle": { "type": ["string", "null"], "description": "Post subtitle." },
+      "type": { "type": "string", "description": "Content type (newsletter, podcast, thread, etc.)." },
+      "audience": { "type": "string", "description": "Audience scope: everyone or only_paid." },
+      "isPaywalled": { "type": "boolean", "description": "Whether the post is subscriber-only / paywalled." },
+      "publishedAt": { "type": ["string", "null"], "description": "ISO publication timestamp." },
+      "authorName": { "type": ["string", "null"], "description": "Primary author display name." },
+      "authors": { "type": "array", "description": "Full author profile list (name, handle, bio, X URL)." },
+      "reactions": { "type": "integer", "description": "Total like/reaction count." },
+      "commentCount": { "type": "integer", "description": "Comment count." },
+      "restacks": { "type": "integer", "description": "Substack restack count." },
+      "wordCount": { "type": ["integer", "null"], "description": "Post word count." },
+      "readingTimeMin": { "type": ["integer", "null"], "description": "Estimated reading time in minutes." },
+      "coverImage": { "type": ["string", "null"], "description": "Cover image URL." },
+      "podcastUrl": { "type": ["string", "null"], "description": "Audio/podcast enclosure URL if present." },
+      "canonicalUrl": { "type": "string", "description": "Canonical public article URL." },
+      "excerpt": { "type": ["string", "null"], "description": "Short plain-text excerpt (up to 600 chars)." },
+      "bodyMarkdown": { "type": ["string", "null"], "description": "Clean LLM/RAG-ready full-text Markdown." }
+    }
+  },
   "views": {
     "overview": {
       "title": "Substack Posts",
