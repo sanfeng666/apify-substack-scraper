@@ -9,6 +9,29 @@ Fast, pure-HTTP Substack archive and full-text Markdown extractor built for **AI
 - **Full engagement & author signals**: Returns `reactions`, `commentCount`, `restacks`, `audience` (`everyone` / `only_paid`), `isPaywalled`, `wordCount`, `readingTimeMin`, `authors[]` (with name, handle, bio, X link), `podcastUrl`, and `coverImage`.
 - **Transparent Pay-Per-Event pricing**: **`$0.001` per extracted post (`$1.00 / 1,000 posts`)**, zero startup fee, and failed or empty targets cost `$0`.
 
+## Quick Start (Zero Configuration)
+
+Click **Start** with the prefilled sample newsletters (`lennysnewsletter.com` and `oneusefulthing.org`) to pull structured Substack metadata, engagement metrics, and clean LLM-ready `bodyMarkdown` in ~3 seconds.
+
+### Live Public Example Tasks (Run in 1 Click)
+
+- [AI & Product Substack Posts to RAG Markdown](https://apify.com/dreamy_dobsonfly/apify-substack-scraper/examples/ai-product-substack-posts-to-rag-markdown)
+- [Top Popular Substack Posts Engagement Analyzer](https://apify.com/dreamy_dobsonfly/apify-substack-scraper/examples/top-popular-substack-posts-engagement-analyzer)
+- [Lenny's Newsletter Substack Archive to Markdown](https://apify.com/dreamy_dobsonfly/apify-substack-scraper/examples/lennys-newsletter-substack-archive-markdown)
+- [Pragmatic Engineer Substack Posts & Engagement Extractor](https://apify.com/dreamy_dobsonfly/apify-substack-scraper/examples/pragmatic-engineer-substack-posts-extractor)
+- [One Useful Thing (Ethan Mollick) AI Substack to RAG Markdown](https://apify.com/dreamy_dobsonfly/apify-substack-scraper/examples/one-useful-thing-ai-substack-rag-markdown)
+- [Substack Custom Domain Full-Text Newsletter API](https://apify.com/dreamy_dobsonfly/apify-substack-scraper/examples/substack-custom-domain-newsletter-full-text-api)
+
+## Supported Input Formats
+
+| Input Format | Example | Behavior |
+| :--- | :--- | :--- |
+| Custom domain | `https://www.lennysnewsletter.com` | Queries native `/api/v1/archive` and `/api/v1/posts/{slug}` directly |
+| Substack subdomain | `https://importai.substack.com` | Extracts full archive with cursor pagination |
+| Bare handle | `importai` | Auto-expands to `https://importai.substack.com` |
+| Direct post URL | `https://www.oneusefulthing.org/p/the-cybernetic-teammate` | Fetches that single post's full Markdown & metadata |
+| Apify `startUrls` | `[{ "url": "https://www.oneusefulthing.org" }]` | Directly chains with upstream discovery Actors |
+
 ## What Data Is Extracted Per Post?
 
 | Category | Fields |
@@ -73,6 +96,21 @@ Pass custom domains, `*.substack.com` URLs, bare handles (`importai`), or single
 - **Newsletter Intelligence & Trend Tracking**: Track `reactions`, `commentCount`, and `restacks` across top industry Substacks on a weekly n8n or Make schedule.
 - **Apify MCP Tool for Research Agents**: Connect `https://mcp.apify.com/?actors=dreamy_dobsonfly/apify-substack-scraper` in Claude Desktop or Cursor to pull fresh essays on demand.
 
+```json
+{
+  "mcpServers": {
+    "apify-substack-scraper": {
+      "url": "https://mcp.apify.com/?actors=dreamy_dobsonfly/apify-substack-scraper",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}
+```
+
+### REST API Quickstart (cURL)
+
 ```bash
 curl -X POST "https://api.apify.com/v2/acts/dreamy_dobsonfly~apify-substack-scraper/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
   -H "Content-Type: application/json" \
@@ -83,6 +121,11 @@ curl -X POST "https://api.apify.com/v2/acts/dreamy_dobsonfly~apify-substack-scra
     "maxPostsPerPublication": 5
   }'
 ```
+
+## Limitations & Edge Cases
+
+- Paywalled subscriber-only posts (`audience: "only_paid"`) return public metadata and preview text only; set `freeOnly: true` to extract only full-text public essays without paying for paywalled entries.
+- Non-Substack domains or private publications that disable `/api/v1/archive` return `0` posts and cost **$0**.
 
 ## FAQ
 
